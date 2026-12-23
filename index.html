@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاسبي | منصة محاسبية مبسطة حسب نشاطك</title>
+<meta name="description" content="منصة محاسبية عربية مبسطة بأدوات مخصصة لكل نشاط تجاري. إعداد وتطوير المحاسب: براء نادر توفيق ناصر">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Cairo','sans-serif']},colors:{brand:{50:'#ecfdf5',100:'#d1fae5',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',900:'#064e3b'}}}}};
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;color:#f8fafc;min-height:100vh;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(16,185,129,.28),transparent 60%),
+ radial-gradient(800px 500px at 0% 110%,rgba(14,165,233,.18),transparent 60%),
+ radial-gradient(600px 400px at 50% 45%,rgba(99,102,241,.10),transparent 65%),
+ linear-gradient(145deg,#020617 0%,#0f172a 48%,#06281f 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at 50% 20%,black,transparent 78%)}
+.glass-card{background:linear-gradient(145deg,rgba(30,41,59,.82),rgba(15,23,42,.72));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.glass-nav{background:rgba(2,6,23,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.09)}
+.field{width:100%;background:rgba(2,6,23,.72);border:1px solid #334155;border-radius:.85rem;padding:.65rem .8rem;color:#fff;font-size:.85rem;outline:none;transition:.2s}
+.field:focus{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.85rem;padding:.65rem 1rem;font-weight:800;font-size:.82rem;transition:.2s;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 10px 25px rgba(5,150,105,.28)}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-ghost{background:rgba(30,41,59,.85);border:1px solid #334155;color:#e2e8f0}.btn-ghost:hover{border-color:#10b981;color:#fff}
+.tab-btn{white-space:nowrap}.tab-btn.active{color:#34d399;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28)}
+.adv-btn.active{color:#fbbf24;border-color:rgba(245,158,11,.45)!important;background:rgba(245,158,11,.08)}
+.biz-card{cursor:pointer;text-align:right;width:100%;border:1px solid rgba(255,255,255,.1);background:rgba(15,23,42,.66);border-radius:1rem;padding:.85rem;transition:.2s;color:#e2e8f0}
+.biz-card:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.55)}
+.biz-card.selected{border-color:#10b981;background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(15,23,42,.8));box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.chip{border:1px solid rgba(52,211,153,.35);background:rgba(16,185,129,.1);color:#a7f3d0;border-radius:999px;padding:.35rem .7rem;font-size:.72rem;font-weight:700;cursor:pointer}
+.chip:hover{background:rgba(16,185,129,.22)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#10b981}
+#printable-section{display:none}
+@media print{
+ @page{size:A4;margin:14mm 12mm 16mm;@bottom-center{content:"محاسبي — صفحة " counter(page) " من " counter(pages);font-family:'Cairo',sans-serif;font-size:9pt;color:#475569}}
+ body{background:#fff!important;color:#000!important}body::before{display:none!important}
+ body>*{display:none!important}
+ #printable-section{display:block!important;position:static;width:100%;background:#fff!important;color:#111827!important;font-family:'Cairo',sans-serif}
+ #printable-section *{visibility:visible!important;box-shadow:none!important;text-shadow:none!important}
+ .print-head{border-bottom:3px solid #059669;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+ .print-title{font-size:24pt;font-weight:900;color:#064e3b}.print-sub{font-size:10pt;color:#475569}
+ .print-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;font-size:10.5pt;margin:14px 0}
+ .print-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+ .print-box{border:1px solid #cbd5e1;border-top:4px solid #059669;border-radius:8px;padding:10px;text-align:center;background:#f8fafc!important}
+ .print-box b{display:block;font-size:15pt;margin-top:4px}.print-box span{font-size:9.5pt;color:#475569}
+ table.print-table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:10px}
+ .print-table th{background:#ecfdf5!important;color:#064e3b;border:1px solid #a7f3d0;padding:8px;text-align:right}
+ .print-table td{border:1px solid #e2e8f0;padding:7px 8px;vertical-align:top}
+ .print-table tr:nth-child(even) td{background:#f8fafc!important}
+ .print-table thead{display:table-header-group}.print-table tr{break-inside:avoid}
+ .print-totals{margin-top:14px;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font-size:11pt;line-height:1.9}
+ .print-sign{display:flex;justify-content:space-between;margin-top:42px;font-size:10.5pt}
+ .print-foot{margin-top:30px;border-top:1px solid #cbd5e1;padding-top:8px;text-align:center;color:#64748b;font-size:9pt}
+ .no-print{display:none!important}
+}
+</style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+<div id="toast-container" class="fixed top-5 left-5 z-[90] flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
+<!-- شاشة الدخول الاحترافية -->
+<div id="login-screen" class="fixed inset-0 z-[80] overflow-y-auto bg-slate-950/55 backdrop-blur-md">
+ <div class="min-h-full flex items-center justify-center p-4 py-8">
+  <div class="glass-card w-full max-w-3xl rounded-[1.7rem] p-5 sm:p-8 border-emerald-500/25">
+   <div class="text-center mb-6">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center text-3xl shadow-xl shadow-emerald-950/50"><i class="fa-solid fa-calculator"></i></div>
+    <h1 class="text-3xl sm:text-4xl font-black mt-4">أهلاً بك في <span class="text-emerald-400">محاسبي</span></h1>
+    <p class="text-slate-300 text-sm mt-2 leading-7">اختر نوع شغلك أولاً، وبعدها رح تظهر لك فقط الأدوات المحاسبية اللي بتفيد نشاطك، بلغة بسيطة.</p>
+    <p class="text-emerald-300 text-xs font-bold mt-2">إعداد وتطوير المحاسب: براء نادر توفيق ناصر</p>
+   </div>
+   <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+    <div>
+     <label class="block font-extrabold text-sm mb-2">١) شو نوع نشاطك التجاري؟</label>
+     <div id="login-activities" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+     <div><label class="block text-xs font-bold text-slate-300 mb-1.5" for="login-business">٢) اسم المحل / المشروع <span class="text-slate-500">(اختياري)</span></label><input id="login-business" class="field" placeholder="مثال: سوبر ماركت النور" autocomplete="organization"></div>
+     <div><label class="block text-xs font-bold text-slate-300 mb-1.5" for="login-user">اسمك <span class="text-slate-500">(اختياري)</span></label><input id="login-user" class="field" placeholder="مثال: براء" autocomplete="name"></div>
+    </div>
+    <div id="login-pin-wrap" class="hidden">
+     <label class="block text-xs font-bold text-slate-300 mb-1.5" for="login-pin">رمز PIN <span class="text-slate-500">(لأنك فعّلته سابقاً)</span></label>
+     <input id="login-pin" type="password" inputmode="numeric" maxlength="6" class="field text-center text-xl tracking-[.4em]" placeholder="••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary w-full !py-3.5 !text-base" type="submit">دخول إلى حسابي <i class="fa-solid fa-arrow-left"></i></button>
+    <p class="text-center text-[11px] text-slate-400 leading-5"><i class="fa-solid fa-lock text-emerald-400"></i> بياناتك محفوظة داخل متصفحك فقط، وما بتنبعت لأي خادم.</p>
+   </form>
+  </div>
+ </div>
+</div>
+
+<div id="app-shell" class="relative z-10 hidden">
+<header class="glass-nav sticky top-0 z-40 no-print">
+ <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+  <div class="flex items-center gap-3">
+   <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center text-xl shadow-lg"><i class="fa-solid fa-calculator"></i></div>
+   <div><div class="font-black text-xl leading-5">محاسبي</div><div id="header-business" class="text-[11px] text-slate-400">منصة محاسبية مبسطة</div></div>
+   <span id="current-activity-badge" class="hidden sm:inline-flex px-2.5 py-1 text-[11px] font-extrabold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"></span>
+  </div>
+  <div class="flex items-center gap-2">
+   <label class="hidden md:block text-[11px] text-slate-400 font-bold" for="header-activity-select">نشاطي</label>
+   <select id="header-activity-select" onchange="changeActivity(this.value,true)" class="field !w-auto !py-2 !text-xs font-bold"></select>
+   <button onclick="printReport()" class="btn btn-ghost !px-3" title="طباعة التقرير"><i class="fa-solid fa-print"></i><span class="hidden sm:inline">طباعة</span></button>
+   <button onclick="logout()" class="btn btn-ghost !px-3" title="قفل / تسجيل خروج"><i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">خروج</span></button>
+  </div>
+ </div>
+ <nav class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto" aria-label="أقسام الموقع">
+  <button onclick="switchTab('dashboard')" id="nav-btn-dashboard" class="tab-btn active px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-chart-pie ml-1"></i>لوحتي</button>
+  <button onclick="switchTab('activity')" id="nav-btn-activity" class="tab-btn px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-toolbox ml-1"></i>أدوات نشاطي</button>
+  <button onclick="switchTab('assistant')" id="nav-btn-assistant" class="tab-btn px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-comments ml-1"></i>المساعد</button>
+  <button onclick="switchTab('advanced')" id="nav-btn-advanced" class="tab-btn px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-layer-group ml-1"></i>سجلات إضافية</button>
+  <button onclick="switchTab('reports')" id="nav-btn-reports" class="tab-btn px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-file-lines ml-1"></i>التقرير</button>
+  <button onclick="switchTab('settings')" id="nav-btn-settings" class="tab-btn px-4 py-2 rounded-xl font-extrabold text-sm text-slate-300"><i class="fa-solid fa-gear ml-1"></i>الإعدادات</button>
+ </nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+<!-- لوحة التحكم -->
+<section id="tab-dashboard" class="tab-content space-y-6">
+ <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+  <div class="absolute -left-10 -top-16 w-52 h-52 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  <div class="relative flex flex-wrap justify-between gap-4 items-center">
+   <div>
+    <h2 id="welcome-title" class="text-2xl sm:text-3xl font-black">مرحباً بك 👋</h2>
+    <p class="text-slate-300 text-sm mt-2 leading-7">نشاطك الحالي: <b id="banner-activity-name" class="text-emerald-300"></b>. سجّل دخلك ومصاريفك، أو اكتب للمساعد جملة عادية وهو بسجّلها عنك.</p>
+    <p class="text-xs text-slate-400 mt-1">إعداد وتطوير المحاسب: براء نادر توفيق ناصر</p>
+   </div>
+   <div class="flex gap-2 flex-wrap">
+    <button class="btn btn-primary" onclick="switchTab('assistant')"><i class="fa-solid fa-wand-magic-sparkles"></i>اكتب عملية للمساعد</button>
+    <button class="btn btn-ghost" onclick="switchTab('activity')"><i class="fa-solid fa-toolbox"></i>أدوات نشاطي</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+  <div class="glass-card rounded-2xl p-4"><div class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i>كل الدخل</div><div id="stat-total-income" class="text-xl sm:text-2xl font-black text-emerald-400 mt-2" dir="ltr">0.00</div><p class="text-[11px] text-slate-500 mt-1">مبيعات وتحصيلات</p></div>
+  <div class="glass-card rounded-2xl p-4"><div class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-arrow-trend-down text-rose-400 ml-1"></i>كل المصاريف</div><div id="stat-total-expense" class="text-xl sm:text-2xl font-black text-rose-400 mt-2" dir="ltr">0.00</div><p class="text-[11px] text-slate-500 mt-1">تشغيل وتكاليف</p></div>
+  <div class="glass-card rounded-2xl p-4"><div class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-scale-balanced text-sky-400 ml-1"></i>الصافي</div><div id="stat-net-profit" class="text-xl sm:text-2xl font-black mt-2" dir="ltr">0.00</div><p class="text-[11px] text-slate-500 mt-1">الدخل ناقص المصاريف</p></div>
+  <div class="glass-card rounded-2xl p-4"><div class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-receipt text-amber-400 ml-1"></i>عدد العمليات</div><div id="stat-count" class="text-xl sm:text-2xl font-black text-amber-400 mt-2">0</div><p class="text-[11px] text-slate-500 mt-1">عملية محفوظة</p></div>
+ </div>
+
+ <div class="grid lg:grid-cols-5 gap-5 items-start">
+  <form id="transaction-form" onsubmit="handleAddTransaction(event)" class="glass-card rounded-3xl p-5 lg:col-span-2 space-y-3">
+   <h3 class="font-black text-lg">إضافة عملية بسرعة</h3>
+   <p class="text-xs text-slate-400 leading-6">اختر: هل المبلغ دخل عليك أم طلع منك؟ وبعدها اكتب المبلغ وسبب العملية.</p>
+   <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="نوع العملية">
+    <label class="cursor-pointer"><input class="peer sr-only" type="radio" name="tx-type" value="income" checked><span class="block text-center rounded-xl border border-slate-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300 py-2.5 font-extrabold text-sm">💰 دخل</span></label>
+    <label class="cursor-pointer"><input class="peer sr-only" type="radio" name="tx-type" value="expense"><span class="block text-center rounded-xl border border-slate-700 peer-checked:border-rose-400 peer-checked:bg-rose-500/15 peer-checked:text-rose-300 py-2.5 font-extrabold text-sm">🧾 مصروف</span></label>
+   </div>
+   <div><label class="text-xs font-bold text-slate-300" for="tx-amount">المبلغ *</label><input id="tx-amount" type="number" step="0.01" min="0.01" required class="field mt-1" placeholder="مثال: 500"></div>
+   <div><label class="text-xs font-bold text-slate-300" for="tx-category">سبب العملية *</label><input id="tx-category" list="category-suggestions" required class="field mt-1" placeholder="مثال: مبيعات اليوم أو إيجار"><datalist id="category-suggestions"></datalist></div>
+   <div><label class="text-xs font-bold text-slate-300" for="tx-date">التاريخ</label><input id="tx-date" type="date" required class="field mt-1"></div>
+   <div><label class="text-xs font-bold text-slate-300" for="tx-notes">ملاحظة <span class="text-slate-500">(اختياري)</span></label><textarea id="tx-notes" rows="2" class="field mt-1" placeholder="أي تفصيل يساعدك تتذكر العملية"></textarea></div>
+   <button class="btn btn-primary w-full" type="submit"><i class="fa-solid fa-plus"></i>حفظ العملية</button>
+  </form>
+
+  <div class="glass-card rounded-3xl p-5 lg:col-span-3">
+   <div class="flex justify-between items-center gap-3"><h3 class="font-black">الدخل مقابل المصاريف</h3><span class="text-[11px] text-slate-400">يتحدث فوراً مع كل عملية</span></div>
+   <div class="h-64 mt-3"><canvas id="financial-chart" aria-label="رسم بياني للدخل والمصاريف"></canvas></div>
+   <div id="chart-empty" class="hidden text-center text-sm text-slate-400 py-8">لسه ما في عمليات. أضف أول عملية ورح يظهر الرسم هنا.</div>
+  </div>
+ </div>
+
+ <div class="glass-card rounded-3xl p-5">
+  <div class="flex flex-wrap gap-3 justify-between items-center mb-4">
+   <div><h3 class="font-black text-lg">عملياتي</h3><p class="text-xs text-slate-400">ابحث أو صفّي حسب النوع.</p></div>
+   <div class="flex gap-2 flex-wrap"><input id="tx-search" oninput="renderTransactionsTable()" class="field !w-52" placeholder="🔎 بحث..."><select id="tx-filter-type" onchange="renderTransactionsTable()" class="field !w-auto"><option value="all">الكل</option><option value="income">الدخل فقط</option><option value="expense">المصاريف فقط</option></select></div>
+  </div>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-3">التاريخ</th><th class="text-right py-3">النوع</th><th class="text-right py-3">السبب</th><th class="text-right py-3">المبلغ</th><th class="text-right py-3">ملاحظات</th><th class="text-right py-3">إجراء</th></tr></thead><tbody id="transactions-tbody" class="divide-y divide-slate-800"></tbody></table></div>
+  <div id="transactions-empty" class="hidden text-center py-10 text-slate-400 text-sm">ما في عمليات مطابقة. جرّب تكتب للمساعد: «بعت اليوم بـ 500».</div>
+ </div>
+</section>
+
+<!-- أدوات النشاط -->
+<section id="tab-activity" class="tab-content space-y-5 hidden">
+ <div class="glass-card rounded-3xl p-5 sm:p-7">
+  <div class="flex flex-wrap justify-between gap-3 items-start">
+   <div><h2 id="activity-title" class="text-2xl font-black"></h2><p id="activity-desc" class="text-sm text-slate-300 mt-2 leading-7"></p></div>
+   <span class="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-extrabold">أدوات مخصصة لنشاطك فقط</span>
+  </div>
+  <p class="text-xs text-slate-400 mt-3">اكتب الأرقام وستظهر النتيجة مباشرة. إذا غيّرت نشاطك من الأعلى أو الإعدادات، ستتبدل الأدوات كلها حتى لا تختلط أدوات شغل مع شغل آخر.</p>
+ </div>
+ <div id="activity-tools-container" class="grid md:grid-cols-2 gap-5"></div>
+</section>
+
+<!-- المساعد -->
+<section id="tab-assistant" class="tab-content space-y-5 hidden">
+ <div class="glass-card rounded-3xl p-5 sm:p-7">
+  <h2 class="text-2xl font-black"><i class="fa-solid fa-comments text-emerald-400 ml-2"></i>المساعد المحاسبي</h2>
+  <p class="text-sm text-slate-300 leading-7 mt-2">اكتب جملة عادية، والمساعد يفهم الأوامر المحاسبية الشائعة وينفذها فوراً داخل الموقع. هو مساعد محلي بقواعد مبرمجة، وليس ذكاءً اصطناعياً خارجياً؛ لذلك استخدم عبارات واضحة فيها مبلغ.</p>
+  <div class="flex flex-wrap gap-2 mt-4" id="chat-chips"></div>
+ </div>
+ <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col" style="min-height:520px">
+  <div id="ai-chat-history" class="flex-1 overflow-y-auto space-y-3 p-1" style="max-height:560px"></div>
+  <form onsubmit="handleAISubmit(event)" class="flex gap-2 mt-4">
+   <input id="ai-input" class="field flex-1 !py-3" placeholder="مثال: بعت اليوم بـ 500، أو دفعت إيجار 300، أو كم صافي الربح؟" autocomplete="off">
+   <button class="btn btn-primary !px-5" type="submit">إرسال <i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+ </div>
+</section>
+
+<!-- سجلات إضافية -->
+<section id="tab-advanced" class="tab-content space-y-5 hidden">
+ <div class="glass-card rounded-3xl p-5"><h2 class="text-2xl font-black">سجلات إضافية</h2><p class="text-sm text-slate-300 mt-2 leading-7">هذه السجلات اختيارية: شيكات، بضاعة تالفة، أصول تستهلك مع الوقت، وديون لك أو عليك.</p></div>
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+  <button onclick="switchAdvTab('checks')" id="adv-tab-checks" class="adv-btn active glass-card rounded-2xl p-4 font-extrabold text-sm">🧾 الشيكات</button>
+  <button onclick="switchAdvTab('damaged')" id="adv-tab-damaged" class="adv-btn glass-card rounded-2xl p-4 font-extrabold text-sm text-slate-300">📦 التالف</button>
+  <button onclick="switchAdvTab('assets')" id="adv-tab-assets" class="adv-btn glass-card rounded-2xl p-4 font-extrabold text-sm text-slate-300">🏭 الأصول والإهلاك</button>
+  <button onclick="switchAdvTab('debts')" id="adv-tab-debts" class="adv-btn glass-card rounded-2xl p-4 font-extrabold text-sm text-slate-300">🤝 الديون</button>
+ </div>
+
+ <div id="adv-panel-checks" class="adv-panel glass-card rounded-3xl p-5 space-y-4">
+  <h3 class="font-black">إضافة شيك</h3>
+  <form onsubmit="handleCheckSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+   <input id="check-num" required class="field" placeholder="رقم الشيك"><input id="check-bank" required class="field" placeholder="اسم البنك"><input id="check-client" required class="field" placeholder="اسم العميل / الساحب"><input id="check-amount" type="number" step="0.01" min="0.01" required class="field" placeholder="المبلغ"><input id="check-date" type="date" required class="field">
+   <button class="btn btn-primary sm:col-span-2 lg:col-span-5" type="submit">حفظ الشيك</button>
+  </form>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-2">الرقم</th><th class="text-right py-2">البنك</th><th class="text-right py-2">العميل</th><th class="text-right py-2">المبلغ</th><th class="text-right py-2">التاريخ</th><th class="text-right py-2">إجراء</th></tr></thead><tbody id="checks-tbody" class="divide-y divide-slate-800"></tbody></table></div>
+ </div>
+
+ <div id="adv-panel-damaged" class="adv-panel glass-card rounded-3xl p-5 space-y-4 hidden">
+  <h3 class="font-black">تسجيل بضاعة تالفة</h3><p class="text-xs text-slate-400">الخسارة = الكمية التالفة × تكلفة الوحدة.</p>
+  <form onsubmit="handleDamagedSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+   <input id="dmg-item" required class="field" placeholder="اسم الصنف"><input id="dmg-qty" type="number" step="0.01" min="0.01" required class="field" placeholder="الكمية التالفة"><input id="dmg-cost" type="number" step="0.01" min="0" required class="field" placeholder="تكلفة الوحدة"><input id="dmg-reason" required class="field" placeholder="سبب التلف">
+   <button class="btn btn-primary sm:col-span-2 lg:col-span-4" type="submit">حفظ التالف</button>
+  </form>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-2">الصنف</th><th class="text-right py-2">الكمية</th><th class="text-right py-2">تكلفة الوحدة</th><th class="text-right py-2">الخسارة</th><th class="text-right py-2">السبب</th><th class="text-right py-2">إجراء</th></tr></thead><tbody id="damaged-tbody" class="divide-y divide-slate-800"></tbody></table></div>
+ </div>
+
+ <div id="adv-panel-assets" class="adv-panel glass-card rounded-3xl p-5 space-y-4 hidden">
+  <h3 class="font-black">الأصول والإهلاك السنوي</h3><p class="text-xs text-slate-400 leading-6">الإهلاك يعني توزيع تكلفة الشيء الكبير، مثل سيارة أو ماكينة، على سنوات استعماله. الحساب: (التكلفة − القيمة المتبقية) ÷ سنوات العمر.</p>
+  <form onsubmit="handleAssetSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+   <input id="asset-name" required class="field" placeholder="اسم الأصل"><input id="asset-cost" type="number" step="0.01" min="0.01" required class="field" placeholder="تكلفة الشراء"><input id="asset-salvage" type="number" step="0.01" min="0" required class="field" placeholder="القيمة المتبقية"><input id="asset-years" type="number" step="0.1" min="0.1" required class="field" placeholder="العمر بالسنوات">
+   <button class="btn btn-primary sm:col-span-2 lg:col-span-4" type="submit">حفظ الأصل</button>
+  </form>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-2">الأصل</th><th class="text-right py-2">التكلفة</th><th class="text-right py-2">المتبقي</th><th class="text-right py-2">العمر</th><th class="text-right py-2">إهلاك كل سنة</th><th class="text-right py-2">إجراء</th></tr></thead><tbody id="assets-tbody" class="divide-y divide-slate-800"></tbody></table></div>
+ </div>
+
+ <div id="adv-panel-debts" class="adv-panel glass-card rounded-3xl p-5 space-y-4 hidden">
+  <h3 class="font-black">تسجيل دين</h3>
+  <form onsubmit="handleDebtSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+   <input id="debt-name" required class="field" placeholder="اسم الشخص / الجهة">
+   <select id="debt-type" class="field"><option value="debtor">لي عندهم (هم مدينون لي)</option><option value="creditor">عليّ لهم (أنا مدين لهم)</option></select>
+   <input id="debt-amount" type="number" step="0.01" min="0.01" required class="field" placeholder="المبلغ"><input id="debt-date" type="date" required class="field">
+   <button class="btn btn-primary sm:col-span-2 lg:col-span-4" type="submit">حفظ الدين</button>
+  </form>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-2">الاسم</th><th class="text-right py-2">النوع</th><th class="text-right py-2">المبلغ</th><th class="text-right py-2">التاريخ</th><th class="text-right py-2">إجراء</th></tr></thead><tbody id="debts-tbody" class="divide-y divide-slate-800"></tbody></table></div>
+ </div>
+</section>
+
+<!-- التقرير -->
+<section id="tab-reports" class="tab-content space-y-5 hidden">
+ <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-wrap justify-between gap-4 items-center">
+  <div><h2 class="text-2xl font-black">التقرير المالي</h2><p class="text-sm text-slate-300 mt-2">معاينة سريعة، وزر الطباعة يجهز نسخة ورقية بيضاء احترافية من دون القوائم والدردشة.</p></div>
+  <div class="flex gap-2 flex-wrap"><button class="btn btn-primary" onclick="printReport()"><i class="fa-solid fa-print"></i>طباعة / حفظ PDF</button><button class="btn btn-ghost" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i>تصدير CSV</button></div>
+ </div>
+ <div class="glass-card rounded-3xl p-5 sm:p-7">
+  <div class="flex flex-wrap justify-between gap-3 border-b border-slate-700 pb-4"><div><h3 id="report-preview-title" class="font-black text-xl">تقرير محاسبي</h3><p class="text-xs text-slate-400 mt-1">إعداد وتطوير المحاسب: براء نادر توفيق ناصر</p></div><div class="text-xs text-slate-300 leading-6"><div>النشاط: <b id="report-activity"></b></div><div>تاريخ الإصدار: <b id="report-date"></b></div></div></div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+   <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-4 text-center"><span class="text-xs text-slate-300">إجمالي الدخل</span><b id="report-income" class="block text-xl text-emerald-300 mt-1"></b></div>
+   <div class="rounded-2xl bg-rose-500/10 border border-rose-500/20 p-4 text-center"><span class="text-xs text-slate-300">إجمالي المصاريف</span><b id="report-expense" class="block text-xl text-rose-300 mt-1"></b></div>
+   <div class="rounded-2xl bg-sky-500/10 border border-sky-500/20 p-4 text-center"><span class="text-xs text-slate-300">الصافي</span><b id="report-net" class="block text-xl mt-1"></b></div>
+   <div class="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-4 text-center"><span class="text-xs text-slate-300">عدد العمليات</span><b id="report-count" class="block text-xl text-amber-300 mt-1"></b></div>
+  </div>
+  <div class="overflow-x-auto"><table class="w-full text-sm min-w-[680px]"><thead><tr class="text-slate-400 text-xs border-b border-slate-700"><th class="text-right py-2">التاريخ</th><th class="text-right py-2">النوع</th><th class="text-right py-2">السبب</th><th class="text-right py-2">المبلغ</th><th class="text-right py-2">ملاحظات</th></tr></thead><tbody id="report-table-body" class="divide-y divide-slate-800"></tbody></table></div>
+ </div>
+</section>
+
+<!-- الإعدادات -->
+<section id="tab-settings" class="tab-content space-y-5 hidden">
+ <div class="glass-card rounded-3xl p-5"><h2 class="text-2xl font-black">الإعدادات والأمان</h2><p class="text-sm text-slate-300 mt-2">غيّر نشاطك أو عملتك، فعّل رمز PIN، واحتفظ بنسخة احتياطية من بياناتك.</p></div>
+ <div class="grid lg:grid-cols-2 gap-5">
+  <div class="glass-card rounded-3xl p-5 space-y-4">
+   <h3 class="font-black">بيانات النشاط</h3>
+   <div><label class="text-xs font-bold text-slate-300" for="setting-business">اسم المحل / المشروع</label><input id="setting-business" class="field mt-1" placeholder="اسم النشاط"></div>
+   <div><label class="text-xs font-bold text-slate-300" for="setting-user">اسم المستخدم</label><input id="setting-user" class="field mt-1" placeholder="اسمك"></div>
+   <button class="btn btn-primary w-full" onclick="saveProfileSettings()">حفظ الاسم</button>
+   <div><label class="text-xs font-bold text-slate-300" for="setting-activity-select">نوع النشاط — عند تغييره تتبدل الأدوات</label><select id="setting-activity-select" onchange="changeActivity(this.value,true)" class="field mt-1"></select></div>
+   <div><label class="text-xs font-bold text-slate-300" for="setting-currency-select">العملة</label><select id="setting-currency-select" onchange="changeCurrency(this.value)" class="field mt-1"><option value="ILS">شيكل ₪</option><option value="USD">دولار $</option><option value="JOD">دينار أردني JD</option><option value="EUR">يورو €</option></select></div>
+  </div>
+  <div class="glass-card rounded-3xl p-5 space-y-4">
+   <h3 class="font-black">رمز PIN</h3><p class="text-xs text-slate-400 leading-6">إذا فعّلته، سيطلبه الموقع عند الدخول. اختر من 4 إلى 6 أرقام وتذكره جيداً.</p>
+   <div class="flex gap-2"><input id="setting-pin-input" type="password" inputmode="numeric" maxlength="6" class="field" placeholder="رمز جديد"><button class="btn btn-primary whitespace-nowrap" onclick="savePinSetting()">تفعيل / تغيير</button></div>
+   <button class="btn btn-ghost w-full" onclick="removePin()">إلغاء رمز PIN</button>
+   <div class="border-t border-slate-700 pt-4 space-y-2">
+    <h3 class="font-black">النسخ الاحتياطي</h3>
+    <button class="btn btn-ghost w-full" onclick="exportDataJSON()"><i class="fa-solid fa-download"></i>تنزيل نسخة JSON</button>
+    <label class="btn btn-ghost w-full cursor-pointer"><i class="fa-solid fa-upload"></i>استرجاع نسخة JSON<input id="import-json" type="file" accept="application/json,.json" class="hidden" onchange="importDataJSON(event)"></label>
+    <button class="btn btn-ghost w-full" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i>تنزيل العمليات CSV</button>
+   </div>
+  </div>
+ </div>
+ <div class="glass-card rounded-3xl p-5 flex flex-wrap justify-between gap-3 items-center">
+  <div><h3 class="font-black">بيانات تجريبية للعرض</h3><p class="text-xs text-slate-400 mt-1">تستبدل العمليات الحالية ببيانات مثال واضحة للتجربة والعرض أمام المدرس.</p></div>
+  <div class="flex gap-2 flex-wrap"><button class="btn btn-ghost" onclick="loadDemoData()">تحميل بيانات تجريبية</button><button class="btn !bg-rose-600 text-white" onclick="clearAllData()"><i class="fa-solid fa-trash"></i>مسح كل البيانات</button></div>
+ </div>
+</section>
+</main>
+
+<footer class="relative z-10 border-t border-white/10 mt-4 no-print">
+ <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap gap-3 justify-between items-center text-xs text-slate-400">
+  <span><b class="text-white">محاسبي</b> — جميع الحقوق محفوظة © 2026</span>
+  <span class="text-emerald-300 font-extrabold bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1.5">إعداد وتطوير المحاسب: براء نادر توفيق ناصر</span>
+ </div>
+</footer>
+</div>
+
+<!-- نسخة الطباعة فقط -->
+<section id="printable-section" aria-hidden="true"></section>
+
+<script>
+'use strict';
+const STORAGE_KEY='muhasibi_app_state_v3';
+const SESSION_KEY='muhasibi_logged_in_v1';
+const $=id=>document.getElementById(id);
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const uid=()=>Date.now()+Math.floor(Math.random()*100000);
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return Number.isFinite(n)?n:0};
+const pct=(a,b)=>b? (a/b*100):0;
+function escapeHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
+function money(v){return `${num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ${appState.currencySymbol||'₪'}`}
+function fmt(v){return num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtPct(v){return `${num(v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}%`}
+
+/* تعريف الأنشطة وأدواتها — كل نشاط يرى أدواته فقط */
+function tool(id,title,icon,desc,inputs,outputs,calc,record){return{id,title,icon,desc,inputs,outputs,calc,record}}
+function inp(key,label,hint){return{key,label,hint:hint||''}}
+function out(key,label,kind){return{key,label,kind:kind||'money'}}
+const ACTIVITIES={
+ supermarket:{name:'سوبر ماركت وتجزئة',icon:'fa-cart-shopping',desc:'أدوات البيع اليومي: هامش الربح، الخصومات، الهالك وانتهاء الصلاحية، ومتى تطلب بضاعة جديدة.',categories:['مبيعات اليوم','شراء بضاعة','إيجار المحل','كهرباء','رواتب','هالك / انتهاء صلاحية'],
+  tools:[
+   tool('sm-margin','هامش ربح المنتج','fa-percent','اعرف كم تربح من كل قطعة، وهل سعر البيع مناسب مقارنة بالتكلفة.',[inp('cost','تكلفة القطعة'),inp('price','سعر بيع القطعة')],[out('profit','ربح القطعة'),out('margin','هامش الربح من السعر','pct'),out('markup','الزيادة فوق التكلفة','pct')],v=>({profit:v.price-v.cost,margin:pct(v.price-v.cost,v.price),markup:pct(v.price-v.cost,v.cost)})),
+   tool('sm-discount','حاسبة الخصم','fa-tags','احسب قيمة الخصم والسعر النهائي للزبون.',[inp('price','السعر قبل الخصم'),inp('percent','نسبة الخصم %'),inp('qty','عدد القطع','اتركها 1 لقطعة واحدة')], [out('discount','قيمة الخصم الكلية'),out('final','السعر بعد الخصم')],v=>{const q=v.qty||1;return{discount:v.price*q*v.percent/100,final:v.price*q*(1-v.percent/100)}}),
+   tool('sm-waste','الهالك وانتهاء الصلاحية','fa-box-open','احسب خسارة البضاعة التالفة أو المنتهية، ويمكن تسجيلها كمصروف.',[inp('qty','عدد القطع التالفة'),inp('cost','تكلفة القطعة')], [out('loss','قيمة الخسارة')],v=>({loss:v.qty*v.cost}),{type:'expense',category:'هالك / انتهاء صلاحية',value:'loss',label:'تسجيل الخسارة كمصروف'}),
+   tool('sm-reorder','متى أطلب بضاعة؟','fa-truck-ramp-box','نقطة إعادة الطلب حتى لا تنفد البضاعة من الرف.',[inp('daily','متوسط البيع باليوم'),inp('days','أيام وصول الطلب'),inp('safety','مخزون أمان إضافي'),inp('current','الموجود الآن')], [out('point','اطلب عندما يصل المخزون إلى','number'),out('order','الكمية المقترح طلبها','number')],v=>{const p=v.daily*v.days+v.safety;return{point:p,order:Math.max(0,p+v.daily*v.days-v.current)}})
+  ]},
+ restaurant:{name:'مطاعم وكافيهات',icon:'fa-utensils',desc:'أدوات المطبخ والمبيعات: تكلفة الوجبة، نسبة تكلفة الطعام، متوسط الفاتورة، وهدر المطبخ.',categories:['مبيعات المطعم','شراء مواد غذائية','رواتب','إيجار','غاز وكهرباء','هدر مطبخ'],
+  tools:[
+   tool('rs-meal','تكلفة الوجبة وربحها','fa-burger','اجمع مكونات الوجبة لتعرف تكلفتها الحقيقية وربح كل وجبة.',[inp('ingredients','تكلفة المكونات لكل الكمية'),inp('labor','أجرة التحضير'),inp('packaging','تغليف ومستهلكات'),inp('servings','عدد الوجبات الناتجة'),inp('price','سعر بيع الوجبة')], [out('unitCost','تكلفة الوجبة الواحدة'),out('profit','ربح الوجبة'),out('foodPct','نسبة تكلفة الطعام من السعر','pct')],v=>{const u=v.servings?(v.ingredients+v.labor+v.packaging)/v.servings:0;return{unitCost:u,profit:v.price-u,foodPct:pct(u,v.price)}}),
+   tool('rs-foodcost','نسبة تكلفة الطعام','fa-chart-pie','كلما انخفضت النسبة كان وضع المطبخ أفضل، بشرط الحفاظ على الجودة.',[inp('purchases','مشتريات الطعام بالفترة'),inp('waste','قيمة الهدر'),inp('sales','مبيعات الطعام')], [out('netCost','التكلفة الصافية'),out('ratio','نسبة تكلفة الطعام','pct')],v=>({netCost:v.purchases+v.waste,ratio:pct(v.purchases+v.waste,v.sales)})),
+   tool('rs-table','متوسط الفاتورة والطاولة','fa-receipt','اعرف متوسط ما تدفعه كل طاولة وكل زبون.',[inp('sales','مبيعات اليوم'),inp('tables','عدد الطاولات / الفواتير'),inp('customers','عدد الزبائن')], [out('perTable','متوسط الفاتورة'),out('perCustomer','متوسط الزبون')],v=>({perTable:v.tables?v.sales/v.tables:0,perCustomer:v.customers?v.sales/v.customers:0})),
+   tool('rs-waste','هدر المطبخ','fa-trash-can','الوجبات المحضرة ولم تُبع تتحول إلى خسارة؛ سجلها لمتابعتها.',[inp('prepared','وجبات محضرة'),inp('sold','وجبات مباعة'),inp('cost','تكلفة الوجبة')], [out('qty','وجبات مهدرة','number'),out('loss','قيمة الهدر'),out('ratio','نسبة الهدر','pct')],v=>{const q=Math.max(0,v.prepared-v.sold);return{qty:q,loss:q*v.cost,ratio:pct(q,v.prepared)}},{type:'expense',category:'هدر مطبخ',value:'loss',label:'تسجيل الهدر كمصروف'})
+  ]},
+ construction:{name:'بناء ومقاولات',icon:'fa-helmet-safety',desc:'أدوات المشاريع: تكلفة المتر، نسبة الإنجاز والمستخلص، تكلفة المواد والعمالة، وربحية المشروع.',categories:['دفعة / مستخلص مشروع','مواد بناء','أجور عمال','معدات ونقل','مقاول من الباطن','مصاريف موقع'],
+  tools:[
+   tool('ct-meter','تكلفة المشروع والمتر','fa-ruler-combined','قدّر تكلفة المشروع كاملة وتكلفة كل متر مربع.',[inp('area','المساحة بالمتر المربع'),inp('perMeter','تكلفة المتر'),inp('extra','تكاليف إضافية')], [out('total','التكلفة التقديرية'),out('realPerMeter','التكلفة الحقيقية للمتر')],v=>{const t=v.area*v.perMeter+v.extra;return{total:t,realPerMeter:v.area?t/v.area:0}}),
+   tool('ct-progress','نسبة الإنجاز والمستخلص','fa-list-check','المستخلص هو قيمة الشغل المنجز المستحقة من العميل.',[inp('contract','قيمة العقد'),inp('percent','نسبة الإنجاز %'),inp('paid','ما قبضته سابقاً')], [out('earned','قيمة الإنجاز'),out('due','المستحق الآن'),out('remaining','المتبقي من العقد')],v=>{const e=v.contract*v.percent/100;return{earned:e,due:Math.max(0,e-v.paid),remaining:Math.max(0,v.contract-e)}},{type:'income',category:'مستخلص مشروع',value:'due',label:'تسجيل المستحق كدخل'}),
+   tool('ct-cost','مواد وعمالة وسعر مقترح','fa-trowel-bricks','اجمع تكاليف التنفيذ وأضف نسبة ربحك لتصل إلى سعر عرض واضح.',[inp('materials','المواد'),inp('labor','العمالة'),inp('equipment','المعدات والنقل'),inp('other','تكاليف أخرى'),inp('profitPct','نسبة الربح المطلوبة %')], [out('cost','إجمالي التكلفة'),out('price','السعر المقترح'),out('profit','الربح المتوقع')],v=>{const c=v.materials+v.labor+v.equipment+v.other;return{cost:c,price:c*(1+v.profitPct/100),profit:c*v.profitPct/100}}),
+   tool('ct-profit','ربحية مشروع','fa-sack-dollar','قارن ما قبضته من المشروع بكل ما صرفته عليه.',[inp('revenue','إيرادات المشروع'),inp('costs','كل تكاليف المشروع')], [out('profit','صافي ربح المشروع'),out('margin','هامش الربح','pct')],v=>({profit:v.revenue-v.costs,margin:pct(v.revenue-v.costs,v.revenue)}))
+  ]},
+ warehouse:{name:'مخازن ومستودعات',icon:'fa-warehouse',desc:'أدوات المخزون: قيمة البضاعة، سرعة دورانها، حد إعادة الطلب، وتكلفة التخزين.',categories:['إيرادات تخزين / توزيع','شراء بضاعة','إيجار مستودع','نقل وشحن','عمالة مخزن','تلف مخزون'],
+  tools:[
+   tool('wh-value','قيمة المخزون','fa-boxes-stacked','اعرف قيمة البضاعة السليمة الموجودة في المخزن.',[inp('qty','عدد القطع'),inp('cost','تكلفة القطعة'),inp('damaged','قطع تالفة')], [out('gross','القيمة قبل التلف'),out('damagedValue','قيمة التالف'),out('net','قيمة المخزون السليم')],v=>({gross:v.qty*v.cost,damagedValue:v.damaged*v.cost,net:Math.max(0,v.qty-v.damaged)*v.cost}),{type:'expense',category:'تلف مخزون',value:'damagedValue',label:'تسجيل التالف كمصروف'}),
+   tool('wh-turnover','دوران المخزون','fa-rotate','يقيس كم مرة تبيع مخزونك وتستبدله خلال الفترة؛ الرقم الأعلى غالباً أفضل.',[inp('cogs','تكلفة البضاعة المباعة'),inp('avg','متوسط قيمة المخزون'),inp('days','عدد أيام الفترة','مثال: 365 لسنة')], [out('turnover','مرات الدوران','number'),out('daysToSell','متوسط أيام بقاء البضاعة','number')],v=>{const t=v.avg?v.cogs/v.avg:0;return{turnover:t,daysToSell:t?(v.days||365)/t:0}}),
+   tool('wh-reorder','حد إعادة الطلب','fa-bell','اطلب قبل أن يفرغ المخزن، مع هامش أمان للتأخير.',[inp('daily','الاستهلاك اليومي'),inp('lead','أيام التوريد'),inp('safety','مخزون الأمان'),inp('current','الموجود الآن')], [out('point','حد إعادة الطلب','number'),out('order','كمية الطلب المقترحة','number')],v=>{const p=v.daily*v.lead+v.safety;return{point:p,order:Math.max(0,p+v.daily*v.lead-v.current)}}),
+   tool('wh-storage','تكلفة التخزين','fa-key','احسب تكلفة تخزين كل قطعة شهرياً.',[inp('rent','إيجار المستودع شهرياً'),inp('utilities','كهرباء وخدمات شهرياً'),inp('qty','عدد القطع المخزنة'),inp('months','عدد الأشهر')], [out('monthly','التكلفة الشهرية'),out('perUnit','تكلفة القطعة بالشهر'),out('total','إجمالي الفترة')],v=>{const m=v.rent+v.utilities;return{monthly:m,perUnit:v.qty?m/v.qty:0,total:m*(v.months||1)}},{type:'expense',category:'تكلفة تخزين',value:'monthly',label:'تسجيل تكلفة الشهر كمصروف'})
+  ]},
+ realestate:{name:'عقارات وإيجارات',icon:'fa-building',desc:'أدوات الإيجارات: التحصيل، نسبة الإشغال، صافي العائد، ومبالغ بدء العقد.',categories:['تحصيل إيجار','صيانة عقار','عمولة','ضرائب ورسوم','إدارة عقار','مرافق'],
+  tools:[
+   tool('re-rent','الإيجار والتحصيل','fa-money-check-dollar','احسب الإيجار المتوقع وما ستحصله فعلياً وصافيك بعد المصاريف.',[inp('rent','إيجار الوحدة شهرياً'),inp('units','كل الوحدات'),inp('occupied','الوحدات المؤجرة'),inp('collection','نسبة التحصيل %'),inp('expenses','مصاريف الشهر')], [out('expected','الإيجار المتوقع'),out('collected','التحصيل الفعلي'),out('net','الصافي الشهري'),out('occupancy','نسبة الإشغال','pct')],v=>{const e=v.rent*v.occupied,c=e*(v.collection||100)/100;return{expected:e,collected:c,net:c-v.expenses,occupancy:pct(v.occupied,v.units)}},{type:'income',category:'تحصيل إيجار',value:'collected',label:'تسجيل التحصيل كدخل'}),
+   tool('re-occupancy','نسبة الإشغال','fa-door-open','كم وحدة مؤجرة من مجموع وحداتك؟',[inp('total','كل الوحدات'),inp('occupied','الوحدات المؤجرة')], [out('ratio','نسبة الإشغال','pct'),out('vacant','وحدات فارغة','number')],v=>({ratio:pct(v.occupied,v.total),vacant:Math.max(0,v.total-v.occupied)})),
+   tool('re-yield','صافي عائد العقار','fa-chart-line','العائد السنوي بعد المصاريف مقارنة بسعر العقار.',[inp('price','سعر العقار'),inp('annualRent','الإيجار السنوي'),inp('annualExpenses','المصاريف السنوية')], [out('netAnnual','الصافي السنوي'),out('netMonthly','الصافي الشهري'),out('yield','العائد السنوي','pct')],v=>{const n=v.annualRent-v.annualExpenses;return{netAnnual:n,netMonthly:n/12,yield:pct(n,v.price)}}),
+   tool('re-deposit','مبلغ بدء العقد','fa-file-signature','اجمع التأمين والعمولة وأول دفعة عند توقيع العقد.',[inp('rent','الإيجار الشهري'),inp('depositMonths','أشهر التأمين'),inp('commissionPct','نسبة العمولة %'),inp('firstMonths','أشهر الدفعة الأولى')], [out('deposit','التأمين'),out('commission','العمولة'),out('total','المبلغ عند التوقيع')],v=>{const d=v.rent*v.depositMonths,c=v.rent*v.commissionPct/100;return{deposit:d,commission:c,total:d+c+v.rent*(v.firstMonths||0)}})
+  ]},
+ manufacturing:{name:'تصنيع وإنتاج',icon:'fa-industry',desc:'أدوات المصنع: تكلفة القطعة، هامش الربح، هالك الإنتاج، ونقطة التعادل.',categories:['مبيعات منتجات','مواد خام','أجور إنتاج','كهرباء وتشغيل','صيانة ماكينات','هالك إنتاج'],
+  tools:[
+   tool('mf-unit','تكلفة القطعة','fa-gears','وزّع المواد والعمالة والتشغيل على القطع السليمة فقط.',[inp('raw','المواد الخام'),inp('labor','العمالة'),inp('overhead','تشغيل وكهرباء'),inp('units','قطع منتجة'),inp('wastePct','نسبة الهالك %')], [out('total','إجمالي تكلفة الإنتاج'),out('good','قطع سليمة','number'),out('unitCost','تكلفة القطعة السليمة')],v=>{const t=v.raw+v.labor+v.overhead,g=v.units*(1-v.wastePct/100);return{total:t,good:g,unitCost:g?t/g:0}}),
+   tool('mf-margin','هامش ربح المنتج','fa-percent','ربح القطعة وكل الكمية عند سعر البيع الحالي.',[inp('cost','تكلفة القطعة'),inp('price','سعر البيع'),inp('qty','الكمية المباعة')], [out('unitProfit','ربح القطعة'),out('totalProfit','ربح الكمية'),out('margin','الهامش','pct')],v=>({unitProfit:v.price-v.cost,totalProfit:(v.price-v.cost)*v.qty,margin:pct(v.price-v.cost,v.price)})),
+   tool('mf-waste','هالك الإنتاج','fa-triangle-exclamation','قيمة القطع المعيبة ونسبتها من الإنتاج.',[inp('produced','قطع منتجة'),inp('defective','قطع معيبة'),inp('cost','تكلفة القطعة')], [out('good','قطع سليمة','number'),out('loss','قيمة الهالك'),out('ratio','نسبة الهالك','pct')],v=>({good:Math.max(0,v.produced-v.defective),loss:v.defective*v.cost,ratio:pct(v.defective,v.produced)}),{type:'expense',category:'هالك إنتاج',value:'loss',label:'تسجيل الهالك كمصروف'}),
+   tool('mf-breakeven','نقطة التعادل','fa-scale-balanced','كم قطعة يجب أن تبيع لتغطي تكاليفك الثابتة قبل أن تبدأ الربح؟',[inp('fixed','التكاليف الثابتة'),inp('price','سعر بيع القطعة'),inp('variable','تكلفة القطعة المتغيرة')], [out('units','قطع التعادل','number'),out('revenue','مبيعات التعادل')],v=>{const m=v.price-v.variable,u=m>0?v.fixed/m:0;return{units:u,revenue:u*v.price}} )
+  ]},
+ services:{name:'خدمات واستشارات',icon:'fa-briefcase',desc:'أدوات مقدمي الخدمات: سعر ساعة العمل، ربحية المشروع والعميل، واستغلال وقتك.',categories:['أتعاب خدمة / استشارة','اشتراكات وأدوات','تنقل','تسويق','رواتب مساعدين','مصاريف مكتب'],
+  tools:[
+   tool('sv-hour','سعر ساعة العمل','fa-clock','احسب أقل سعر ساعة يغطي مصاريفك، ثم أضف ربحك المطلوب.',[inp('monthlyCosts','مصاريفك الشهرية'),inp('hours','ساعات قابلة للفوترة شهرياً'),inp('profitPct','نسبة الربح المطلوبة %')], [out('costHour','تكلفة الساعة'),out('rate','سعر الساعة المقترح')],v=>{const c=v.hours?v.monthlyCosts/v.hours:0;return{costHour:c,rate:c*(1+v.profitPct/100)}}),
+   tool('sv-project','ربحية مشروع / عميل','fa-user-tie','هل هذا المشروع مربح بعد وقتك ومصاريفه المباشرة؟',[inp('revenue','قيمة المشروع'),inp('hours','ساعات العمل'),inp('rate','تكلفة ساعتك'),inp('expenses','مصاريف مباشرة')], [out('laborCost','تكلفة وقتك'),out('profit','ربح المشروع'),out('margin','هامش الربح','pct')],v=>{const l=v.hours*v.rate,p=v.revenue-l-v.expenses;return{laborCost:l,profit:p,margin:pct(p,v.revenue)}},{type:'income',category:'أتعاب مشروع / عميل',value:'revenue',label:'تسجيل قيمة المشروع كدخل'}),
+   tool('sv-retainer','عقد شهري وساعات إضافية','fa-calendar-check','احسب فاتورة العميل الشهري مع أي ساعات زادت عن الاتفاق.',[inp('retainer','الاشتراك الشهري'),inp('included','ساعات مشمولة'),inp('extraHours','ساعات إضافية'),inp('extraRate','سعر الساعة الإضافية')], [out('extra','قيمة الإضافي'),out('total','إجمالي الفاتورة'),out('effective','متوسط سعر الساعة')],v=>{const e=v.extraHours*v.extraRate,t=v.retainer+e,h=v.included+v.extraHours;return{extra:e,total:t,effective:h?t/h:0}}),
+   tool('sv-utilization','استغلال الوقت','fa-hourglass-half','كم من وقتك المتاح يتحول فعلاً إلى شغل مدفوع؟',[inp('available','ساعات متاحة'),inp('billable','ساعات مدفوعة'),inp('rate','سعر الساعة')], [out('ratio','نسبة الاستغلال','pct'),out('revenue','الدخل المتوقع'),out('lost','قيمة وقت غير مستغل')],v=>({ratio:pct(v.billable,v.available),revenue:v.billable*v.rate,lost:Math.max(0,v.available-v.billable)*v.rate}))
+  ]},
+ pharmacy:{name:'صيدلية وعيادة',icon:'fa-prescription-bottle-medical',desc:'أدوات الصيدلية والعيادة: هامش المنتج، خطر انتهاء الصلاحية، متوسط الفاتورة، وتكلفة الخدمة.',categories:['مبيعات صيدلية / عيادة','شراء أدوية ومستلزمات','رواتب','إيجار','تراخيص','منتهي الصلاحية'],
+  tools:[
+   tool('ph-margin','هامش منتج أو دواء','fa-pills','ربح العلبة الواحدة وربح الكمية المباعة.',[inp('cost','تكلفة العلبة'),inp('price','سعر البيع'),inp('qty','الكمية')], [out('unitProfit','ربح العلبة'),out('totalProfit','ربح الكمية'),out('margin','الهامش','pct')],v=>({unitProfit:v.price-v.cost,totalProfit:(v.price-v.cost)*v.qty,margin:pct(v.price-v.cost,v.price)})),
+   tool('ph-expiry','خطر انتهاء الصلاحية','fa-calendar-xmark','قدّر الكمية التي قد لا تُباع قبل انتهاء صلاحيتها.',[inp('stock','المخزون الحالي'),inp('monthlySales','المبيعات بالشهر'),inp('monthsLeft','أشهر متبقية للصلاحية'),inp('cost','تكلفة العلبة')], [out('expected','متوقع بيعه','number'),out('atRisk','كمية مهددة','number'),out('riskValue','قيمة الخطر')],v=>{const e=v.monthlySales*v.monthsLeft,r=Math.max(0,v.stock-e);return{expected:e,atRisk:r,riskValue:r*v.cost}}),
+   tool('ph-invoice','متوسط الفاتورة','fa-receipt','متوسط قيمة الوصفة أو الفاتورة وعدد الأصناف فيها.',[inp('sales','مبيعات الفترة'),inp('invoices','عدد الفواتير / الوصفات'),inp('items','عدد الأصناف المباعة')], [out('avgInvoice','متوسط الفاتورة'),out('itemsPer','أصناف بكل فاتورة','number')],v=>({avgInvoice:v.invoices?v.sales/v.invoices:0,itemsPer:v.invoices?v.items/v.invoices:0})),
+   tool('ph-service','تكلفة خدمة طبية','fa-stethoscope','احسب تكلفة الخدمة من المستلزمات ووقت مقدمها وربحها.',[inp('materials','مستلزمات الخدمة'),inp('minutes','مدة الخدمة بالدقائق'),inp('hourly','تكلفة الساعة'),inp('price','سعر الخدمة')], [out('cost','تكلفة الخدمة'),out('profit','ربح الخدمة'),out('margin','الهامش','pct')],v=>{const c=v.materials+v.minutes/60*v.hourly;return{cost:c,profit:v.price-c,margin:pct(v.price-c,v.price)}})
+  ]}
+};
+const ACTIVITY_MIGRATION={retail:'supermarket',realestate:'realestate',manufacturing:'manufacturing',services:'services'};
+let appState={activity:'supermarket',currency:'ILS',currencySymbol:'₪',pin:null,businessName:'',userName:'',transactions:[],checks:[],damaged:[],assets:[],debts:[]};
+let selectedLoginActivity=appState.activity;
+let financialChartInstance=null;
+const toolResults={};
+</script>
+<script>
+'use strict';
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appState))}catch(e){showToast('تعذر الحفظ في المتصفح','error')}}
+function loadState(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object')appState=Object.assign({},appState,parsed)}}catch(e){console.error(e)}
+ if(ACTIVITY_MIGRATION[appState.activity])appState.activity=ACTIVITY_MIGRATION[appState.activity];
+ if(!ACTIVITIES[appState.activity])appState.activity='supermarket';
+ ['transactions','checks','damaged','assets','debts'].forEach(k=>{if(!Array.isArray(appState[k]))appState[k]=[];appState[k]=appState[k].filter(x=>x&&typeof x==='object').map(x=>({...x,id:/^[A-Za-z0-9_-]+$/.test(String(x.id||''))?x.id:uid()}))});
+ appState.transactions=appState.transactions.filter(t=>t&&['income','expense'].includes(t.type)&&num(t.amount)>0).map(t=>({id:t.id||uid(),type:t.type,amount:num(t.amount),category:String(t.category||'عملية'),date:t.date||todayISO(),notes:String(t.notes||''),activity:t.activity||appState.activity}));
+ selectedLoginActivity=appState.activity;
+}
+function activityOptions(selected){return Object.entries(ACTIVITIES).map(([k,a])=>`<option value="${k}" ${k===selected?'selected':''}>${escapeHtml(a.name)}</option>`).join('')}
+function renderLoginActivities(){
+ $('login-activities').innerHTML=Object.entries(ACTIVITIES).map(([k,a])=>`<button type="button" onclick="selectLoginActivity('${k}')" data-login-activity="${k}" class="biz-card ${k===selectedLoginActivity?'selected':''}" aria-pressed="${k===selectedLoginActivity}"><i class="fa-solid ${a.icon} text-emerald-400 text-xl block mb-2"></i><span class="font-extrabold text-sm leading-5 block">${escapeHtml(a.name)}</span></button>`).join('');
+ $('login-business').value=appState.businessName||'';$('login-user').value=appState.userName||'';
+ $('login-pin-wrap').classList.toggle('hidden',!appState.pin);
+}
+function selectLoginActivity(key){if(!ACTIVITIES[key])return;selectedLoginActivity=key;renderLoginActivities()}
+function handleLogin(e){
+ e.preventDefault();
+ if(appState.pin&&$('login-pin').value!==String(appState.pin)){showToast('رمز PIN غير صحيح','error');$('login-pin').focus();return}
+ appState.activity=selectedLoginActivity;
+ appState.businessName=$('login-business').value.trim();
+ appState.userName=$('login-user').value.trim();
+ saveState();sessionStorage.setItem(SESSION_KEY,'1');
+ enterApp();showToast(`أهلاً بك في أدوات ${ACTIVITIES[appState.activity].name}`,'success');
+}
+function logout(){sessionStorage.removeItem(SESSION_KEY);$('app-shell').classList.add('hidden');$('login-screen').classList.remove('hidden');selectedLoginActivity=appState.activity;renderLoginActivities();window.scrollTo({top:0})}
+function enterApp(){
+ $('login-screen').classList.add('hidden');$('app-shell').classList.remove('hidden');
+ syncControls();updateActivityUI();renderAll();
+ if(!$('ai-chat-history').children.length)addChatMessage('bot','أهلاً! اكتب لي عملية بجملة بسيطة مثل: «بعت اليوم بـ 500» أو «دفعت إيجار 300»، وسأسجلها فوراً. اكتب «شو بتقدر تعمل؟» لعرض أمثلة.');
+}
+function syncControls(){
+ const opts=activityOptions(appState.activity);
+ $('header-activity-select').innerHTML=opts;$('setting-activity-select').innerHTML=opts;
+ $('header-activity-select').value=appState.activity;$('setting-activity-select').value=appState.activity;
+ $('setting-currency-select').value=appState.currency||'ILS';
+ $('setting-business').value=appState.businessName||'';$('setting-user').value=appState.userName||'';
+ $('tx-date').value=todayISO();
+ ['check-date','debt-date'].forEach(id=>{if(!$(id).value)$(id).value=todayISO()});
+}
+function changeActivity(key,announce){
+ if(!ACTIVITIES[key])return;appState.activity=key;selectedLoginActivity=key;saveState();syncControls();updateActivityUI();renderReports();
+ if(announce)showToast(`أدواتك الآن خاصة بـ: ${ACTIVITIES[key].name}`,'success');
+}
+function updateActivityUI(){
+ const a=ACTIVITIES[appState.activity];
+ $('current-activity-badge').textContent=a.name;$('banner-activity-name').textContent=a.name;
+ $('activity-title').innerHTML=`<i class="fa-solid ${a.icon} text-emerald-400 ml-2"></i>${escapeHtml(a.name)}`;
+ $('activity-desc').textContent=a.desc;
+ $('header-business').textContent=appState.businessName||'منصة محاسبية مبسطة';
+ $('welcome-title').textContent=appState.userName?`مرحباً ${appState.userName} 👋`:'مرحباً بك 👋';
+ $('category-suggestions').innerHTML=a.categories.map(c=>`<option value="${escapeHtml(c)}"></option>`).join('');
+ renderTools();
+}
+function renderTools(){
+ const a=ACTIVITIES[appState.activity];
+ const previous={};document.querySelectorAll('#activity-tools-container input').forEach(el=>previous[el.id]=el.value);
+ $('activity-tools-container').innerHTML=a.tools.map(t=>`
+ <article class="glass-card rounded-3xl p-5">
+  <h3 class="font-black text-base"><i class="fa-solid ${t.icon} text-emerald-400 ml-2"></i>${escapeHtml(t.title)}</h3>
+  <p class="text-xs text-slate-400 leading-6 mt-2">${escapeHtml(t.desc)}</p>
+  <div class="grid sm:grid-cols-2 gap-3 mt-4">
+   ${t.inputs.map(i=>`<div><label class="text-[11px] font-bold text-slate-300" for="tool-${t.id}-${i.key}">${escapeHtml(i.label)}</label><input id="tool-${t.id}-${i.key}" type="number" step="any" min="0" class="field mt-1" placeholder="0" oninput="calcTool('${t.id}')">${i.hint?`<p class="text-[10px] text-slate-500 mt-1">${escapeHtml(i.hint)}</p>`:''}</div>`).join('')}
+  </div>
+  <div class="rounded-2xl bg-slate-950/55 border border-emerald-500/15 p-3.5 mt-4 space-y-2">
+   ${t.outputs.map(o=>`<div class="flex justify-between gap-3 text-sm"><span class="text-slate-300">${escapeHtml(o.label)}</span><b id="tool-${t.id}-out-${o.key}" class="text-emerald-300">—</b></div>`).join('')}
+  </div>
+  ${t.record?`<button class="btn btn-ghost w-full mt-3" onclick="recordTool('${t.id}')"><i class="fa-solid fa-plus"></i>${escapeHtml(t.record.label)}</button>`:''}
+ </article>`).join('');
+ Object.entries(previous).forEach(([id,value])=>{const el=$(id);if(el)el.value=value});
+ a.tools.forEach(t=>calcTool(t.id));
+}
+function findTool(id){return ACTIVITIES[appState.activity].tools.find(t=>t.id===id)}
+function calcTool(id){
+ const t=findTool(id);if(!t)return;const values={};
+ t.inputs.forEach(i=>values[i.key]=num(($(`tool-${id}-${i.key}`)||{}).value));
+ let result={};try{result=t.calc(values)||{}}catch(e){result={}}
+ toolResults[id]=result;
+ t.outputs.forEach(o=>{const el=$(`tool-${id}-out-${o.key}`);if(!el)return;const v=num(result[o.key]);el.textContent=o.kind==='pct'?fmtPct(v):o.kind==='number'?fmt(v):money(v);el.classList.toggle('text-rose-300',v<0);el.classList.toggle('text-emerald-300',v>=0)});
+ return result;
+}
+function recordTool(id){
+ const t=findTool(id);if(!t||!t.record)return;const result=calcTool(id);const amount=num(result[t.record.value]);
+ if(amount<=0){showToast('اكتب أرقاماً صحيحة أولاً حتى تكون النتيجة أكبر من صفر','warning');return}
+ addTransaction({type:t.record.type,amount,category:t.record.category,notes:`سُجلت من أداة: ${t.title}`});
+ showToast(`تم تسجيل ${money(amount)} في عملياتك`,'success');
+}
+function switchTab(name){
+ document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
+ document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+ const tab=$('tab-'+name),btn=$('nav-btn-'+name);if(tab)tab.classList.remove('hidden');if(btn)btn.classList.add('active');
+ if(name==='reports')renderReports();if(name==='dashboard')renderDashboard();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function switchAdvTab(name){
+ document.querySelectorAll('.adv-panel').forEach(el=>el.classList.add('hidden'));
+ document.querySelectorAll('.adv-btn').forEach(el=>el.classList.remove('active'));
+ $('adv-panel-'+name).classList.remove('hidden');$('adv-tab-'+name).classList.add('active');
+}
+function totals(){return appState.transactions.reduce((s,t)=>{if(t.type==='income')s.income+=num(t.amount);else s.expense+=num(t.amount);s.net=s.income-s.expense;s.count++;return s},{income:0,expense:0,net:0,count:0})}
+function addTransaction(data){
+ const tx={id:uid(),type:data.type,amount:Math.round(num(data.amount)*100)/100,category:String(data.category||'عملية').trim()||'عملية',date:data.date||todayISO(),notes:String(data.notes||''),activity:appState.activity};
+ if(tx.amount<=0||!['income','expense'].includes(tx.type))return null;
+ appState.transactions.unshift(tx);saveState();renderAll();return tx;
+}
+function handleAddTransaction(e){
+ e.preventDefault();const type=document.querySelector('input[name="tx-type"]:checked').value;
+ const tx=addTransaction({type,amount:$('tx-amount').value,category:$('tx-category').value,date:$('tx-date').value,notes:$('tx-notes').value});
+ if(!tx){showToast('تأكد أن المبلغ أكبر من صفر','error');return}
+ e.target.reset();document.querySelector('input[name="tx-type"][value="income"]').checked=true;$('tx-date').value=todayISO();
+ showToast('تم حفظ العملية','success');
+}
+function deleteTransaction(id){
+ const tx=appState.transactions.find(t=>String(t.id)===String(id));if(!tx)return;
+ if(!confirm(`حذف عملية «${tx.category}» بمبلغ ${money(tx.amount)}؟`))return;
+ appState.transactions=appState.transactions.filter(t=>String(t.id)!==String(id));saveState();renderAll();showToast('تم حذف العملية','success');
+}
+function renderDashboard(){
+ const s=totals();
+ $('stat-total-income').textContent=money(s.income);$('stat-total-expense').textContent=money(s.expense);
+ $('stat-net-profit').textContent=money(s.net);$('stat-net-profit').className=`text-xl sm:text-2xl font-black mt-2 ${s.net<0?'text-rose-400':'text-emerald-300'}`;
+ $('stat-count').textContent=s.count;
+ renderTransactionsTable();renderChart(s.income,s.expense);
+}
+function sortedTransactions(){return [...appState.transactions].sort((a,b)=>String(b.date).localeCompare(String(a.date))||num(b.id)-num(a.id))}
+function renderTransactionsTable(){
+ const q=($('tx-search').value||'').trim().toLowerCase(),filter=$('tx-filter-type').value;
+ const rows=sortedTransactions().filter(t=>(filter==='all'||t.type===filter)&&(!q||`${t.category} ${t.notes} ${t.date}`.toLowerCase().includes(q)));
+ $('transactions-empty').classList.toggle('hidden',rows.length>0);
+ $('transactions-tbody').innerHTML=rows.map(t=>`<tr class="hover:bg-white/[.02]"><td class="py-3 whitespace-nowrap">${escapeHtml(t.date)}</td><td class="py-3"><span class="px-2 py-1 rounded-full text-[11px] font-extrabold ${t.type==='income'?'bg-emerald-500/15 text-emerald-300':'bg-rose-500/15 text-rose-300'}">${t.type==='income'?'دخل':'مصروف'}</span></td><td class="py-3 font-bold">${escapeHtml(t.category)}</td><td class="py-3 font-black ${t.type==='income'?'text-emerald-300':'text-rose-300'}">${money(t.amount)}</td><td class="py-3 text-slate-400 text-xs">${escapeHtml(t.notes||'—')}</td><td class="py-3"><button class="text-rose-300 hover:text-rose-200" title="حذف" onclick="deleteTransaction('${escapeHtml(t.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+}
+function renderChart(income,expense){
+ const canvas=$('financial-chart');$('chart-empty').classList.toggle('hidden',income+expense>0);canvas.classList.toggle('hidden',income+expense===0);
+ if(typeof Chart==='undefined'||income+expense===0){if(financialChartInstance){financialChartInstance.destroy();financialChartInstance=null}return}
+ const data={labels:['الدخل','المصاريف'],datasets:[{data:[income,expense],backgroundColor:['rgba(16,185,129,.82)','rgba(244,63,94,.82)'],borderColor:['#34d399','#fb7185'],borderWidth:2,borderRadius:10}]};
+ if(financialChartInstance){financialChartInstance.data=data;financialChartInstance.update();financialChartInstance.resize();return}
+ financialChartInstance=new Chart(canvas,{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.parsed.y)}}},scales:{x:{ticks:{color:'#cbd5e1',font:{family:'Cairo'}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#94a3b8'},grid:{color:'rgba(148,163,184,.14)'}}}}});
+}
+function emptyRow(cols,text){return `<tr><td colspan="${cols}" class="py-8 text-center text-slate-400 text-sm">${escapeHtml(text)}</td></tr>`}
+function deleteAdvItem(key,id){
+ if(!confirm('هل تريد حذف هذا السجل؟'))return;
+ appState[key]=appState[key].filter(x=>String(x.id)!==String(id));saveState();renderAdvanced();showToast('تم الحذف','success');
+}
+function renderAdvanced(){
+ $('checks-tbody').innerHTML=appState.checks.length?appState.checks.map(x=>`<tr><td class="py-2.5">${escapeHtml(x.num)}</td><td class="py-2.5">${escapeHtml(x.bank)}</td><td class="py-2.5">${escapeHtml(x.client)}</td><td class="py-2.5 font-bold">${money(x.amount)}</td><td class="py-2.5">${escapeHtml(x.date)}</td><td class="py-2.5"><button class="text-rose-300" onclick="deleteAdvItem('checks','${escapeHtml(x.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):emptyRow(6,'لا توجد شيكات مسجلة.');
+ $('damaged-tbody').innerHTML=appState.damaged.length?appState.damaged.map(x=>`<tr><td class="py-2.5">${escapeHtml(x.item)}</td><td class="py-2.5">${fmt(x.qty)}</td><td class="py-2.5">${money(x.cost)}</td><td class="py-2.5 font-bold text-rose-300">${money(num(x.qty)*num(x.cost))}</td><td class="py-2.5">${escapeHtml(x.reason)}</td><td class="py-2.5"><button class="text-rose-300" onclick="deleteAdvItem('damaged','${escapeHtml(x.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):emptyRow(6,'لا توجد بضاعة تالفة مسجلة.');
+ $('assets-tbody').innerHTML=appState.assets.length?appState.assets.map(x=>{const dep=num(x.years)?Math.max(0,num(x.cost)-num(x.salvage))/num(x.years):0;return `<tr><td class="py-2.5">${escapeHtml(x.name)}</td><td class="py-2.5">${money(x.cost)}</td><td class="py-2.5">${money(x.salvage)}</td><td class="py-2.5">${fmt(x.years)}</td><td class="py-2.5 font-bold text-amber-300">${money(dep)}</td><td class="py-2.5"><button class="text-rose-300" onclick="deleteAdvItem('assets','${escapeHtml(x.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`}).join(''):emptyRow(6,'لا توجد أصول مسجلة.');
+ $('debts-tbody').innerHTML=appState.debts.length?appState.debts.map(x=>`<tr><td class="py-2.5">${escapeHtml(x.name)}</td><td class="py-2.5">${x.type==='debtor'?'<span class="text-emerald-300 font-bold">لي عندهم</span>':'<span class="text-rose-300 font-bold">عليّ لهم</span>'}</td><td class="py-2.5 font-bold">${money(x.amount)}</td><td class="py-2.5">${escapeHtml(x.date)}</td><td class="py-2.5"><button class="text-rose-300" onclick="deleteAdvItem('debts','${escapeHtml(x.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''):emptyRow(5,'لا توجد ديون مسجلة.');
+}
+function positiveForm(values){return values.every(v=>num(v)>0)}
+function handleCheckSubmit(e){e.preventDefault();if(!positiveForm([$('check-amount').value]))return showToast('المبلغ يجب أن يكون أكبر من صفر','error');appState.checks.unshift({id:uid(),num:$('check-num').value.trim(),bank:$('check-bank').value.trim(),client:$('check-client').value.trim(),amount:num($('check-amount').value),date:$('check-date').value});saveState();e.target.reset();$('check-date').value=todayISO();renderAdvanced();showToast('تم حفظ الشيك','success')}
+function handleDamagedSubmit(e){e.preventDefault();if(!positiveForm([$('dmg-qty').value]))return showToast('الكمية يجب أن تكون أكبر من صفر','error');appState.damaged.unshift({id:uid(),item:$('dmg-item').value.trim(),qty:num($('dmg-qty').value),cost:num($('dmg-cost').value),reason:$('dmg-reason').value.trim()});saveState();e.target.reset();renderAdvanced();showToast('تم حفظ التالف','success')}
+function handleAssetSubmit(e){e.preventDefault();if(!positiveForm([$('asset-cost').value,$('asset-years').value])||num($('asset-salvage').value)>num($('asset-cost').value))return showToast('تحقق من التكلفة والعمر والقيمة المتبقية','error');appState.assets.unshift({id:uid(),name:$('asset-name').value.trim(),cost:num($('asset-cost').value),salvage:num($('asset-salvage').value),years:num($('asset-years').value)});saveState();e.target.reset();renderAdvanced();showToast('تم حفظ الأصل','success')}
+function handleDebtSubmit(e){e.preventDefault();if(!positiveForm([$('debt-amount').value]))return showToast('المبلغ يجب أن يكون أكبر من صفر','error');appState.debts.unshift({id:uid(),name:$('debt-name').value.trim(),type:$('debt-type').value,amount:num($('debt-amount').value),date:$('debt-date').value});saveState();e.target.reset();$('debt-date').value=todayISO();renderAdvanced();showToast('تم حفظ الدين','success')}
+</script>
+<script>
+'use strict';
+function reportPeriod(){
+ if(!appState.transactions.length)return 'لا توجد عمليات بعد';
+ const dates=appState.transactions.map(t=>t.date).filter(Boolean).sort();
+ return dates[0]===dates[dates.length-1]?dates[0]:`من ${dates[0]} إلى ${dates[dates.length-1]}`;
+}
+function renderReports(){
+ const s=totals(),a=ACTIVITIES[appState.activity],issued=new Date().toLocaleDateString('ar-EG');
+ $('report-preview-title').textContent=appState.businessName?`تقرير ${appState.businessName}`:'التقرير المالي — محاسبي';
+ $('report-activity').textContent=a.name;$('report-date').textContent=issued;
+ $('report-income').textContent=money(s.income);$('report-expense').textContent=money(s.expense);$('report-net').textContent=money(s.net);$('report-count').textContent=s.count;
+ const rows=sortedTransactions();
+ $('report-table-body').innerHTML=rows.length?rows.map(t=>`<tr><td class="py-2.5">${escapeHtml(t.date)}</td><td class="py-2.5 ${t.type==='income'?'text-emerald-300':'text-rose-300'} font-bold">${t.type==='income'?'دخل':'مصروف'}</td><td class="py-2.5">${escapeHtml(t.category)}</td><td class="py-2.5 font-bold">${money(t.amount)}</td><td class="py-2.5 text-slate-400 text-xs">${escapeHtml(t.notes||'—')}</td></tr>`).join(''):emptyRow(5,'لا توجد عمليات في التقرير بعد.');
+ const printRows=rows.length?rows.map((t,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(t.date)}</td><td>${t.type==='income'?'دخل':'مصروف'}</td><td>${escapeHtml(t.category)}</td><td>${money(t.amount)}</td><td>${escapeHtml(t.notes||'—')}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:22px">لا توجد عمليات مسجلة بعد.</td></tr>';
+ $('printable-section').innerHTML=`
+  <div class="print-head"><div><div class="print-title">محاسبي</div><div class="print-sub">تقرير مالي مبسط — إعداد وتطوير المحاسب: براء نادر توفيق ناصر</div></div><div style="text-align:left"><b>${escapeHtml(appState.businessName||'نشاطي التجاري')}</b><div class="print-sub">${escapeHtml(a.name)}</div></div></div>
+  <div class="print-meta"><div><b>اسم النشاط:</b> ${escapeHtml(appState.businessName||'غير محدد')}</div><div><b>نوع النشاط:</b> ${escapeHtml(a.name)}</div><div><b>فترة التقرير:</b> ${escapeHtml(reportPeriod())}</div><div><b>تاريخ الإصدار:</b> ${escapeHtml(issued)}</div><div><b>المستخدم:</b> ${escapeHtml(appState.userName||'غير محدد')}</div><div><b>العملة:</b> ${escapeHtml(appState.currency||'ILS')} (${escapeHtml(appState.currencySymbol||'₪')})</div></div>
+  <div class="print-summary"><div class="print-box"><span>إجمالي الدخل</span><b>${money(s.income)}</b></div><div class="print-box"><span>إجمالي المصاريف</span><b>${money(s.expense)}</b></div><div class="print-box"><span>الصافي</span><b>${money(s.net)}</b></div><div class="print-box"><span>عدد العمليات</span><b>${s.count}</b></div></div>
+  <h2 style="font-size:15pt;font-weight:900;color:#064e3b;margin:8px 0">تفاصيل العمليات</h2>
+  <table class="print-table"><thead><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>السبب / التصنيف</th><th>المبلغ</th><th>ملاحظات</th></tr></thead><tbody>${printRows}</tbody></table>
+  <div class="print-totals"><div>إجمالي الدخل: <b>${money(s.income)}</b></div><div>إجمالي المصاريف: <b>${money(s.expense)}</b></div><div>الصافي (الدخل − المصاريف): <b>${money(s.net)}</b></div></div>
+  <div class="print-sign"><div>توقيع صاحب النشاط<br><br>____________________</div><div>إعداد وتطوير المحاسب<br><b>براء نادر توفيق ناصر</b><br><br>____________________</div></div>
+  <div class="print-foot">تم إنشاء هذا التقرير بواسطة منصة «محاسبي». البيانات محفوظة محلياً في متصفح المستخدم.</div>`;
+}
+function printReport(){
+ renderReports();
+ requestAnimationFrame(()=>setTimeout(()=>window.print(),60));
+}
+function downloadBlob(content,type,filename){
+ const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportDataJSON(){downloadBlob(JSON.stringify(appState,null,2),'application/json',`muhasibi_backup_${todayISO()}.json`);showToast('تم تنزيل النسخة الاحتياطية','success')}
+function csvCell(v){return `"${String(v??'').replace(/"/g,'""')}"`}
+function exportCSV(){
+ const lines=[['التاريخ','النوع','السبب','المبلغ','العملة','ملاحظات'].map(csvCell).join(',')];
+ sortedTransactions().forEach(t=>lines.push([t.date,t.type==='income'?'دخل':'مصروف',t.category,num(t.amount).toFixed(2),appState.currency,t.notes||''].map(csvCell).join(',')));
+ downloadBlob('\uFEFF'+lines.join('\n'),'text/csv;charset=utf-8',`muhasibi_transactions_${todayISO()}.csv`);showToast('تم تنزيل ملف CSV','success');
+}
+function importDataJSON(event){
+ const file=event.target.files&&event.target.files[0];event.target.value='';if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+   const parsed=JSON.parse(String(reader.result||''));
+   if(!parsed||typeof parsed!=='object'||!Array.isArray(parsed.transactions))throw new Error('bad');
+   if(!confirm('استرجاع هذه النسخة سيستبدل البيانات الحالية. هل أنت متأكد؟'))return;
+   appState=Object.assign({},appState,parsed);saveState();loadState();syncControls();updateActivityUI();renderAll();showToast('تم استرجاع النسخة الاحتياطية','success');
+ }catch(e){showToast('الملف ليس نسخة احتياطية صحيحة من محاسبي','error')}};
+ reader.readAsText(file);
+}
+function saveProfileSettings(){appState.businessName=$('setting-business').value.trim();appState.userName=$('setting-user').value.trim();saveState();updateActivityUI();renderReports();showToast('تم حفظ بيانات النشاط','success')}
+function changeCurrency(curr){const symbols={ILS:'₪',USD:'$',JOD:'JD',EUR:'€'};appState.currency=curr;appState.currencySymbol=symbols[curr]||'₪';saveState();renderAll();showToast('تم تغيير العملة في كل الموقع','success')}
+function savePinSetting(){const v=$('setting-pin-input').value.trim();if(!/^\d{4,6}$/.test(v)){showToast('رمز PIN يجب أن يكون من 4 إلى 6 أرقام','error');return}appState.pin=v;saveState();$('setting-pin-input').value='';showToast('تم تفعيل رمز PIN','success')}
+function removePin(){if(!appState.pin)return showToast('لا يوجد رمز PIN مفعّل','warning');if(!confirm('إلغاء رمز PIN؟'))return;appState.pin=null;saveState();showToast('تم إلغاء رمز PIN','success')}
+function loadDemoData(){
+ if(appState.transactions.length&&!confirm('تحميل البيانات التجريبية سيستبدل العمليات والسجلات الحالية. متابعة؟'))return;
+ const d=todayISO();
+ appState.transactions=[
+  {id:uid()+1,type:'income',amount:3500,category:'بيانات تجريبية — مبيعات',date:d,notes:'مثال للعرض فقط',activity:appState.activity},
+  {id:uid()+2,type:'expense',amount:1200,category:'بيانات تجريبية — إيجار',date:d,notes:'مثال للعرض فقط',activity:appState.activity},
+  {id:uid()+3,type:'income',amount:1800,category:'بيانات تجريبية — تحصيل',date:d,notes:'مثال للعرض فقط',activity:appState.activity},
+  {id:uid()+4,type:'expense',amount:450,category:'بيانات تجريبية — كهرباء',date:d,notes:'مثال للعرض فقط',activity:appState.activity}
+ ];
+ appState.checks=[{id:uid()+5,num:'CHK-9940',bank:'بنك تجريبي',client:'عميل تجريبي',amount:850,date:d}];
+ appState.damaged=[{id:uid()+6,item:'صنف تجريبي',qty:5,cost:20,reason:'مثال: سوء تخزين'}];
+ appState.assets=[{id:uid()+7,name:'سيارة توزيع تجريبية',cost:15000,salvage:3000,years:5}];
+ appState.debts=[{id:uid()+8,name:'جهة تجريبية',type:'debtor',amount:1400,date:d}];
+ saveState();renderAll();showToast('تم تحميل بيانات تجريبية للعرض','success');
+}
+function clearAllData(){
+ if(!confirm('مسح كل البيانات نهائياً من هذا المتصفح؟ لا يمكن التراجع.'))return;
+ if(!confirm('تأكيد أخير: هل نزّلت نسخة احتياطية إذا كنت تحتاج البيانات؟'))return;
+ localStorage.removeItem(STORAGE_KEY);sessionStorage.removeItem(SESSION_KEY);location.reload();
+}
+function showToast(message,type='info'){
+ const colors={success:'bg-emerald-600 text-white',error:'bg-rose-600 text-white',warning:'bg-amber-500 text-slate-950',info:'bg-slate-800 text-slate-100 border border-slate-600'};
+ const el=document.createElement('div');el.className=`px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-xl pointer-events-auto ${colors[type]||colors.info}`;el.textContent=message;
+ $('toast-container').appendChild(el);setTimeout(()=>{el.style.opacity='0';setTimeout(()=>el.remove(),300)},3200);
+}
+function renderAll(){renderDashboard();renderAdvanced();renderReports();updateActivityUI()}
+</script>
+
+<script>
+'use strict';
+const CHAT_EXAMPLES=['بعت اليوم بـ 500','دفعت إيجار 300','اشتريت بضاعة بـ 1000','قبضت من أحمد 200','كم صافي الربح؟','احسب ضريبة 16% على 1000','خصم 15% على 200','هامش ربح التكلفة 80 والسعر 100','اطبع التقرير','شو بتقدر تعمل؟'];
+function renderChatChips(){$('chat-chips').innerHTML=CHAT_EXAMPLES.map(x=>`<button type="button" class="chip" onclick="askAssistant(this.textContent)">${escapeHtml(x)}</button>`).join('')}
+function addChatMessage(who,text){
+ const wrap=document.createElement('div');wrap.className=`flex gap-2.5 items-start ${who==='user'?'justify-start flex-row-reverse':''}`;
+ const avatar=document.createElement('div');avatar.className=`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs ${who==='user'?'bg-sky-600':'bg-emerald-600'}`;avatar.innerHTML=who==='user'?'<i class="fa-solid fa-user"></i>':'<i class="fa-solid fa-robot"></i>';
+ const bubble=document.createElement('div');bubble.className=`max-w-[86%] rounded-2xl px-3.5 py-3 text-sm leading-7 whitespace-pre-line ${who==='user'?'bg-sky-600 text-white rounded-tl-md':'bg-slate-800/90 border border-emerald-500/20 text-slate-100 rounded-tr-md'}`;bubble.textContent=text;
+ wrap.appendChild(avatar);wrap.appendChild(bubble);$('ai-chat-history').appendChild(wrap);$('ai-chat-history').scrollTop=$('ai-chat-history').scrollHeight;
+}
+function askAssistant(text){$('ai-input').value=text;handleAISubmit(new Event('submit'))}
+function normalizeChat(text){
+ const arabic='٠١٢٣٤٥٦٧٨٩',persian='۰۱۲۳۴۵۶۷۸۹';
+ return String(text||'').replace(/[٠-٩]/g,d=>arabic.indexOf(d)).replace(/[۰-۹]/g,d=>persian.indexOf(d))
+  .replace(/٬/g,',').replace(/٫/g,'.').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/٪/g,'%')
+  .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+}
+function extractNumbers(text){
+ const out=[];const re=/\d+(?:\.\d+)?/g;let m;
+ while((m=re.exec(text))!==null)out.push({value:parseFloat(m[0]),index:m.index,raw:m[0],percent:/^\s*%/.test(text.slice(m.index+m[0].length))});
+ return out.filter(x=>x.value>0);
+}
+function amountFromNumbers(text,nums){
+ const nonPct=nums.filter(n=>!n.percent);if(!nonPct.length)return null;
+ const marked=nonPct.filter(n=>/(?:بـ|بمبلغ|بقيمه|قيمتها|قيمته|مبلغ)\s*$/.test(text.slice(Math.max(0,n.index-12),n.index)));
+ if(marked.length)return marked[marked.length-1].value;
+ return nonPct[nonPct.length-1].value;
+}
+function percentFromNumbers(nums,fallback){
+ const p=nums.find(n=>n.percent);if(p)return p.value;
+ if(nums.length>=2&&nums[0].value<=100)return nums[0].value;
+ return fallback;
+}
+function categoryFromChat(text,type){
+ const map=[[/ايجار|اجار/,'إيجار'],[/كهربا/,'كهرباء'],[/مياه|ماء|ميه/,'ماء'],[/راتب|رواتب|اجور عمال|عمال/,'رواتب / أجور'],[/بضاعه|بضائع/,'شراء بضاعة'],[/مواد غذائيه|مواد خام|مواد بناء|مواد/,'شراء مواد'],[/بنزين|سولار|وقود/,'وقود'],[/صيانه/,'صيانة'],[/نقل|شحن|توصيل/,'نقل وشحن'],[/غاز/,'غاز'],[/انترنت|اتصالات|هاتف/,'اتصالات وإنترنت'],[/تسويق|اعلان/,'تسويق وإعلان'],[/ضريبه|ضرائب|رسوم/,'ضرائب ورسوم'],[/عموله/,'عمولة'],[/هالك|تالف|منتهي/,'هالك / تالف'],[/هدر/,'هدر'],[/مبيعات|بعت|بعنا|بيع/,'مبيعات'],[/مستخلص/,'مستخلص مشروع'],[/ايجار.*قبض|تحصيل ايجار/,'تحصيل إيجار']];
+ for(const [re,label] of map)if(re.test(text))return label;
+ let m=text.match(/(?:قبضت|استلمت|وصلني|اجاني)\s+من\s+([^\d]+?)(?:\s+بـ?\s*\d|\s+\d|$)/);
+ if(m&&type==='income')return `تحصيل من ${m[1].replace(/\b(شيكل|دولار|دينار|يورو)\b/g,'').trim()}`;
+ m=text.match(/(?:دفعت|سددت)\s+(?:ل|الى|إلى)\s+([^\d]+?)(?:\s+بـ?\s*\d|\s+\d|$)/);
+ if(m&&type==='expense')return `دفعة إلى ${m[1].replace(/\b(شيكل|دولار|دينار|يورو)\b/g,'').trim()}`;
+ return type==='income'?'دخل / مبيعات':'مصروف عام';
+}
+function chatHelp(){
+ return 'بقدر أنفذ أوامر مكتوبة واضحة، مثل:\n• بعت اليوم بـ 500\n• مبيعات 500 شيكل\n• دفعت إيجار 300\n• مصروف كهرباء 120\n• اشتريت بضاعة بـ 1000\n• قبضت من أحمد 200\n• كم صافي الربح؟ / كم الإيرادات؟ / كم المصاريف؟\n• احسب ضريبة 16% على 1000\n• خصم 15% على 200\n• هامش ربح التكلفة 80 والسعر 100\n• احذف آخر عملية\n• اطبع التقرير';
+}
+function processChat(raw){
+ const text=normalizeChat(raw),nums=extractNumbers(text),s=totals();
+ if(/شو بتقدر|ماذا تستطيع|مساعده|امثله|كيف استخدمك/.test(text))return chatHelp();
+ if(/اطبع|طباعه|print/.test(text)){setTimeout(printReport,250);return 'تمام، جهزت التقرير وفتحت نافذة الطباعة. يمكنك اختيار الطابعة أو حفظه PDF.'}
+ if(/احذف اخر عمليه|امسح اخر عمليه|الغ اخر عمليه/.test(text)){
+   const tx=appState.transactions[0];if(!tx)return 'لا توجد عملية لحذفها.';
+   if(!confirm(`حذف آخر عملية مسجلة: ${tx.category} — ${money(tx.amount)}؟`))return 'تمام، لم أحذف شيئاً.';
+   appState.transactions=appState.transactions.filter(t=>String(t.id)!==String(tx.id));saveState();renderAll();
+   return `حذفت آخر عملية: ${tx.type==='income'?'دخل':'مصروف'} «${tx.category}» بمبلغ ${money(tx.amount)}.\nالصافي الآن: ${money(totals().net)}`;
+ }
+ if(/هامش/.test(text)){
+   let cost=null,price=null;const cm=text.match(/تكلفه\s*(\d+(?:\.\d+)?)/),pm=text.match(/(?:سعر|بيع)\s*(\d+(?:\.\d+)?)/);
+   if(cm)cost=parseFloat(cm[1]);if(pm)price=parseFloat(pm[1]);
+   if((cost===null||price===null)&&nums.length>=2){cost=nums[0].value;price=nums[1].value}
+   if(!cost||!price)return 'اكتب التكلفة وسعر البيع، مثال: «هامش ربح التكلفة 80 والسعر 100».';
+   const profit=price-cost;return `ربح القطعة: ${money(profit)}\nهامش الربح من سعر البيع: ${fmtPct(pct(profit,price))}\nالزيادة فوق التكلفة: ${fmtPct(pct(profit,cost))}`;
+ }
+ if(/ضريبه|قيمه مضافه|vat/.test(text)&&!/دفعت|مصروف/.test(text)){
+   const percent=percentFromNumbers(nums,16);const amounts=nums.filter(n=>!n.percent&&n.value!==percent);
+   const amount=amounts.length?amounts[amounts.length-1].value:(nums.length===1&&nums[0].percent?null:null);
+   if(!amount)return 'كم المبلغ قبل الضريبة؟ مثال: «احسب ضريبة 16% على 1000».';
+   const tax=amount*percent/100;return `المبلغ قبل الضريبة: ${money(amount)}\nالضريبة ${fmtPct(percent)}: ${money(tax)}\nالمجموع مع الضريبة: ${money(amount+tax)}`;
+ }
+ if(/خصم/.test(text)&&/احسب|كم|على|%/.test(text)&&!/بعت|دفعت|اشتريت/.test(text)){
+   const percent=percentFromNumbers(nums,null);const amounts=nums.filter(n=>!n.percent&&n.value!==percent);
+   const amount=amounts.length?amounts[amounts.length-1].value:null;
+   if(!amount||percent===null)return 'اكتب السعر ونسبة الخصم، مثال: «خصم 15% على 200».';
+   const d=amount*percent/100;return `السعر قبل الخصم: ${money(amount)}\nقيمة الخصم ${fmtPct(percent)}: ${money(d)}\nالسعر بعد الخصم: ${money(amount-d)}`;
+ }
+ if(/كم|شو|ما هو|اعرض/.test(text)){
+   if(/صافي|ربح|خساره/.test(text))return `إجمالي الدخل: ${money(s.income)}\nإجمالي المصاريف: ${money(s.expense)}\nالصافي: ${money(s.net)}${s.net<0?' (خسارة)':''}\nعدد العمليات: ${s.count}`;
+   if(/ايرادات|دخل|مبيعات/.test(text)&&!/بعت|سجل|اضف/.test(text))return `إجمالي الإيرادات / الدخل: ${money(s.income)} من ${appState.transactions.filter(t=>t.type==='income').length} عملية.`;
+   if(/مصاريف|مصروفات/.test(text)&&!/دفعت|سجل|اضف/.test(text))return `إجمالي المصاريف: ${money(s.expense)} من ${appState.transactions.filter(t=>t.type==='expense').length} عملية.`;
+   if(/عمليات|قيود|سجلات/.test(text))return `عندك ${s.count} عملية مسجلة. الصافي الحالي ${money(s.net)}.`;
+ }
+ const incomeWords=/بعت|بعنا|مبيعات|قبضت|استلمت|وصلني|اجاني|دخل|ايراد|تحصيل|سجل.*دخل|اضف.*دخل/;
+ const expenseWords=/دفعت|دفعنا|اشتريت|مصروف|صرفت|سددت|شراء|سجل.*مصروف|اضف.*مصروف/;
+ let type=null;
+ if(expenseWords.test(text))type='expense';
+ if(incomeWords.test(text)&&!/دفعت|اشتريت|مصروف/.test(text))type='income';
+ if(/مبيعات/.test(text))type='income';
+ if(type){
+   const amount=amountFromNumbers(text,nums);
+   if(!amount)return type==='income'?'تمام، كم مبلغ الدخل؟ اكتب مثالاً: «بعت اليوم بـ 500».':'تمام، كم مبلغ المصروف؟ اكتب مثالاً: «دفعت إيجار 300».';
+   const category=categoryFromChat(text,type);
+   const tx=addTransaction({type,amount,category,notes:'سُجلت من المساعد المحاسبي'});
+   const after=totals();
+   return `تم ✅ سجلت ${type==='income'?'دخلاً':'مصروفاً'}: «${tx.category}» بمبلغ ${money(tx.amount)} بتاريخ ${tx.date}.\nالصافي بعد العملية: ${money(after.net)} (الدخل ${money(after.income)} − المصاريف ${money(after.expense)}).`;
+ }
+ return 'لم أفهم العملية بعد. اكتبها بصيغة واضحة فيها فعل ومبلغ، مثل: «بعت اليوم بـ 500» أو «دفعت إيجار 300». أو اكتب «شو بتقدر تعمل؟».';
+}
+function handleAISubmit(e){
+ e.preventDefault();const input=$('ai-input'),query=input.value.trim();if(!query)return;
+ addChatMessage('user',query);input.value='';
+ setTimeout(()=>addChatMessage('bot',processChat(query)),180);
+}
+
+/* بدء التشغيل */
+window.addEventListener('DOMContentLoaded',()=>{
+ loadState();renderLoginActivities();renderChatChips();
+ if(sessionStorage.getItem(SESSION_KEY)==='1'&&!appState.pin)enterApp();
+ else if(sessionStorage.getItem(SESSION_KEY)==='1'&&appState.pin){sessionStorage.removeItem(SESSION_KEY)}
+});
+</script>
+</body>
+</html>
